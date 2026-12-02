@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>أشرف & جودي ❤️ 2027</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- الخطوط: Cairo للنصوص و Aref Ruqaa للعناوين الرومانسية -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --pink:#ff4d8d; --pink-soft:#ffe3ee; --pink-mid:#ff8fb6; --gold:#f5c96a; --gold-deep:#d9a33f;
+  }
+  *{-webkit-tap-highlight-color:transparent; box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif; margin:0; background:#fff7fa; color:#3b2330; overflow-x:hidden}
+  .ruqaa{font-family:'Aref Ruqaa',serif}
+  body.locked{overflow:hidden}
+
+  /* ========== شاشة البداية ========== */
+  #intro{position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:linear-gradient(160deg,#fff 0%,#fff0f5 45%,#ffd9e8 100%); transition:opacity .9s ease, visibility .9s}
+  #intro.hide{opacity:0; visibility:hidden}
+  .search-bar{width:min(88vw,420px); background:#fff; border-radius:999px; padding:14px 20px; display:flex; align-items:center; gap:12px;
+    box-shadow:0 12px 35px rgba(255,77,141,.18), 0 2px 6px rgba(0,0,0,.05)}
+  .caret{display:inline-block; width:2px; height:1.2em; background:var(--pink); margin-inline-start:2px; vertical-align:middle; animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .dots span{width:10px;height:10px;border-radius:50%;background:var(--pink);display:inline-block;margin:0 4px;animation:bounce 1s infinite ease-in-out}
+  .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-10px);opacity:1}}
+  .fade-in{animation:fadeIn .6s ease forwards}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  #reveal{position:absolute; width:20px; height:20px; border-radius:50%; background:radial-gradient(circle,#ff7aa8 0%,#ff4d8d 60%,#e8336f 100%);
+    transform:scale(0); transition:transform 1.4s cubic-bezier(.22,1,.36,1); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 60px rgba(255,77,141,.6)}
+  #reveal.open{transform:scale(var(--s,40))}
+  #revealText{position:absolute; z-index:3; color:#fff; font-size:clamp(2.2rem,10vw,3.6rem); text-align:center; opacity:0; transform:scale(.7);
+    transition:all .9s ease .7s; text-shadow:0 4px 20px rgba(0,0,0,.2); padding:0 20px}
+  #revealText.show{opacity:1; transform:scale(1)}
+  .floaty{position:absolute; pointer-events:none; z-index:2; animation:floatUp linear forwards}
+  @keyframes floatUp{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) scale(1.2) rotate(40deg);opacity:0}}
+
+  /* ========== الواجهة الرئيسية ========== */
+  #hero{position:relative; min-height:100svh; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden;
+    background:#0b0820 center/cover no-repeat}
+  #hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,5,30,.35) 0%,rgba(10,5,30,.55) 60%,rgba(10,5,30,.85) 100%)}
+  #fwCanvas{position:absolute; inset:0; width:100%; height:100%; z-index:1}
+  .hero-content{position:relative; z-index:2; padding:24px}
+  .gold-text{background:linear-gradient(180deg,#fff6d8 0%,var(--gold) 45%,var(--gold-deep) 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 4px 18px rgba(245,201,106,.45))}
+  .glass-btn{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.45); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+  .pulse{animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}70%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+
+  /* ========== زر الموسيقى ========== */
+  #musicBtn{position:fixed; bottom:18px; left:18px; z-index:50; width:52px; height:52px; border-radius:50%; background:#fff; color:var(--pink);
+    display:none; align-items:center; justify-content:center; font-size:22px; box-shadow:0 8px 24px rgba(255,77,141,.35); border:none; cursor:pointer}
+  #musicBtn.show{display:flex}
+  #musicBtn.playing{animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ========== عام ========== */
+  .card{background:#fff; border-radius:24px; box-shadow:0 10px 30px rgba(255,77,141,.12), 0 2px 6px rgba(0,0,0,.04)}
+  .section-title{font-family:'Aref Ruqaa',serif; color:var(--pink); font-size:clamp(1.9rem,8vw,2.6rem); text-align:center; margin-bottom:24px}
+  .reveal-on-scroll{opacity:0; transform:translateY(28px); transition:all .8s ease}
+  .reveal-on-scroll.visible{opacity:1; transform:none}
+
+  /* ========== صناديق الهدايا ========== */
+  .gift{perspective:1000px; height:210px; cursor:pointer}
+  .gift-inner{position:relative; width:100%; height:100%; transition:transform .9s cubic-bezier(.4,.2,.2,1); transform-style:preserve-3d}
+  .gift.opened .gift-inner{transform:rotateY(180deg)}
+  .gift-face{position:absolute; inset:0; border-radius:24px; backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden}
+  .gift-front{background:linear-gradient(145deg,#ff9cc0,#ff5c94); box-shadow:0 12px 28px rgba(255,77,141,.35); display:flex; align-items:center; justify-content:center}
+  .gift-front::before{content:""; position:absolute; top:0; bottom:0; left:50%; width:26px; transform:translateX(-50%); background:linear-gradient(90deg,#fff3c4,#f5c96a,#fff3c4)}
+  .gift-front::after{content:""; position:absolute; left:0; right:0; top:50%; height:26px; transform:translateY(-50%); background:linear-gradient(180deg,#fff3c4,#f5c96a,#fff3c4)}
+  .gift-bow{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; width:64px; height:64px; border-radius:50%; background:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:30px; box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  .gift:not(.opened) .gift-bow{animation:wiggle 2.5s infinite}
+  @keyframes wiggle{0%,85%,100%{transform:translate(-50%,-50%) rotate(0)}88%{transform:translate(-50%,-50%) rotate(-12deg)}92%{transform:translate(-50%,-50%) rotate(12deg)}96%{transform:translate(-50%,-50%) rotate(-6deg)}}
+  .gift-back{background:#fff; transform:rotateY(180deg); display:flex; align-items:center; justify-content:center; padding:22px; text-align:center;
+    box-shadow:0 12px 28px rgba(255,77,141,.18); border:2px dashed var(--pink-mid)}
+
+  /* ========== Lightbox ========== */
+  #lightbox{position:fixed; inset:0; z-index:70; background:rgba(15,5,15,.92); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; transition:.35s}
+  #lightbox.open{opacity:1; visibility:visible}
+  #lbImg{max-width:92vw; max-height:70vh; border-radius:20px; object-fit:contain; transition:opacity .25s}
+  .lb-btn{position:absolute; width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,.15); color:#fff; font-size:22px; border:1px solid rgba(255,255,255,.3);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; backdrop-filter:blur(6px)}
+
+  /* ========== الرسالة الأخيرة ========== */
+  #finalModal{position:fixed; inset:0; z-index:70; background:rgba(40,10,25,.55); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center;
+    padding:18px; opacity:0; visibility:hidden; transition:.4s}
+  #finalModal.open{opacity:1; visibility:visible}
+  #finalModal .letter{transform:scale(.85) translateY(30px); transition:.5s cubic-bezier(.22,1,.36,1); max-height:88vh; overflow-y:auto}
+  #finalModal.open .letter{transform:none}
+
+  .img-fallback{background:linear-gradient(135deg,#ffc2d6,#ff7aa8)}
+</style>
+</head>
+<body class="locked">
+
+<!-- =====================================================================
+     🎵 الأغنية الخلفية
+     غيّر قيمة src لو عايز أغنية تانية (حط الملف جنب index.html واكتب اسمه هنا)
+     loop = بتشتغل تاني تلقائي لما تخلص
+     ===================================================================== -->
+<audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+<!-- زر الموسيقى العائم -->
+<button id="musicBtn" aria-label="تشغيل/إيقاف الموسيقى">🎵</button>
+
+<!-- =====================================================================
+     1) شاشة البداية (البحث)
+     ===================================================================== -->
+<section id="intro">
+  <div class="search-bar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff4d8d" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16" y2="16"/></svg>
+    <div class="flex-1 text-lg font-semibold text-gray-700 whitespace-nowrap overflow-hidden"><span id="typed"></span><span class="caret"></span></div>
+  </div>
+
+  <div id="afterSearch" class="mt-10 h-16 flex items-center justify-center">
+    <div id="loader" class="dots hidden"><span></span><span></span><span></span></div>
+    <button id="foundBtn" class="hidden bg-white text-[#ff4d8d] font-bold text-lg px-10 py-3 rounded-full shadow-lg active:scale-95 transition">لقيناها ❤️</button>
+  </div>
+
+  <div id="reveal"></div>
+  <div id="revealText" class="ruqaa">هي جودي نن عيوني</div>
+</section>
+
+<!-- =====================================================================
+     2) الواجهة الرئيسية
+     🖼️ صورة الخلفية (ألعاب نارية): غيّر الرابط في data-bg
+     ===================================================================== -->
+<section id="hero" data-bg="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=1200&q=80">
+  <canvas id="fwCanvas"></canvas>
+  <div class="hero-content">
+    <h1 class="gold-text font-black leading-none" style="font-size:clamp(5rem,26vw,9rem)">2027</h1>
+    <h2 class="ruqaa gold-text mt-3" style="font-size:clamp(2.4rem,11vw,4rem)">أشرف & جودي</h2>
+    <p class="text-white/95 text-lg leading-loose mt-6 max-w-md mx-auto font-semibold">كل سنة وإنتِ أحلى حاجة في حياتي، ويا رب 2027 تكون كلها فرحة وإحنا سوا ❤️</p>
+    <button id="goBtn" class="glass-btn pulse text-white font-bold text-lg px-10 py-3 rounded-full mt-8 active:scale-95 transition">دوسي هنا 🙈</button>
+  </div>
+</section>
+
+<main id="mainContent">
+
+  <!-- =====================================================================
+       3) عداد الحب
+       ===================================================================== -->
+  <section class="py-16 px-5" style="background:linear-gradient(180deg,#fff0f5,#ffe6ef)">
+    <h2 class="section-title reveal-on-scroll">بقالنا مع بعض 🙈❤️</h2>
+    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto reveal-on-scroll">
+      <div class="card py-5 text-center"><div id="cYears"   class="text-3xl font-black text-[#ff4d8d]">0</div><div class="text-sm text-gray-500 mt-1">سنة</div></div>
+      <div class="card py-5 text-center"><div id="cMonths"  class="text-3xl font-black text-[#ff4d8d]">0</div><div class="text-sm text-gray-500 mt-1">شهر</div></div>
+      <div class="card py-5 text-center"><div id="cDays"    class="text-3xl font-black text-[#ff4d8d]">0</div><div class="text-sm text-gray-500 mt-1">يوم</div></div>
+      <div class="card py-5 text-center"><div id="cHours"   class="text-3xl font-black text-[#ff4d8d]">0</div><div class="text-sm text-gray-500 mt-1">ساعة</div></div>
+      <div class="card py-5 text-center"><div id="cMinutes" class="text-3xl font-black text-[#ff4d8d]">0</div><div class="text-sm text-gray-500 mt-1">دقيقة</div></div>
+      <div class="card py-5 text-center"><div id="cSeconds" class="text-3xl font-black text-[#ff4d8d]">0</div><div class="text-sm text-gray-500 mt-1">ثانية</div></div>
+    </div>
+    <p class="text-center text-gray-500 mt-6 text-sm reveal-on-scroll">من يوم 1 مارس 2025 ولحد دلوقتي 💕</p>
+  </section>
+
+  <!-- =====================================================================
+       4) الوعود
+       ===================================================================== -->
+  <section class="py-16 px-5 bg-white">
+    <h2 class="section-title reveal-on-scroll">وعودي ليكي ❤️</h2>
+    <div id="promises" class="max-w-md mx-auto space-y-4"></div>
+  </section>
+
+  <!-- =====================================================================
+       5) البطاقات السرية
+       ===================================================================== -->
+  <section class="py-16 px-5" style="background:linear-gradient(180deg,#fff7fa,#ffe9f1)">
+    <h2 class="section-title reveal-on-scroll">رسائل صغيرة من قلبي ليكي 💌</h2>
+    <p class="text-center text-gray-500 -mt-3 mb-8 reveal-on-scroll">افتحي الهدايا 🎁</p>
+    <div id="gifts" class="max-w-md mx-auto grid gap-5"></div>
+  </section>
+
+  <!-- =====================================================================
+       6-أ) معرض الصور
+       ===================================================================== -->
+  <section class="py-16 px-5 bg-white">
+    <h2 class="section-title reveal-on-scroll">الصور 😍</h2>
+    <div id="gallery" class="max-w-md mx-auto grid gap-6"></div>
+  </section>
+
+  <!-- =====================================================================
+       6-ب) الفيديوهات
+       ===================================================================== -->
+  <section class="py-16 px-5" style="background:linear-gradient(180deg,#fff0f5,#ffe3ee)">
+    <h2 class="section-title reveal-on-scroll" style="font-family:'Cairo';font-weight:900">I Love You 🎬</h2>
+    <div id="videos" class="max-w-md sm:max-w-xl mx-auto grid grid-cols-2 gap-3 sm:gap-5 items-start"></div>
+  </section>
+
+  <!-- =====================================================================
+       7) الخاتمة
+       ===================================================================== -->
+  <section class="py-20 px-5 text-center" style="background:linear-gradient(180deg,#ffe3ee,#ffc6da)">
+    <div class="ruqaa text-[#e8336f] text-3xl mb-8 reveal-on-scroll">فاضل حاجة أخيرة...</div>
+    <button id="finalBtn" class="bg-white text-[#ff4d8d] font-bold text-xl px-14 py-4 rounded-full shadow-xl active:scale-95 transition pulse" style="box-shadow:0 10px 30px rgba(255,77,141,.35)">دوسي ❤️</button>
+    <p class="text-[#b43a66] mt-14 text-sm">صُنع بكل الحب لجودي ❤️ 2027</p>
+  </section>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button class="lb-btn" style="top:18px;left:18px" onclick="closeLightbox()">✕</button>
+  <img id="lbImg" alt="">
+  <p id="lbCaption" class="text-white text-center mt-4 px-6 max-w-md leading-relaxed"></p>
+  <div id="lbCounter" class="text-white/70 mt-2 font-bold tracking-widest"></div>
+  <button class="lb-btn" style="right:12px;top:50%" onclick="stepLightbox(-1)">›</button>
+  <button class="lb-btn" style="left:12px;top:50%" onclick="stepLightbox(1)">‹</button>
+</div>
+
+<!-- الرسالة الأخيرة -->
+<div id="finalModal">
+  <div class="letter card w-full max-w-md p-7 relative" style="background:linear-gradient(180deg,#fff,#fff5f9)">
+    <div class="text-center text-4xl mb-2">💌</div>
+    <h3 class="ruqaa text-center text-[#ff4d8d] text-3xl mb-5">لأجمل واحدة في حياتي ❤️</h3>
+    <!-- ✍️ نص الرسالة الأخيرة: عدّل براحتك هنا -->
+    <div class="text-gray-700 leading-loose text-[1.05rem] space-y-4">
+      <p>يا جودي.. يمكن الكلام عمره ما هيكفي يوصف قد إيه وجودك معايا مخلي الدنيا ليها طعم تاني، بس أنا بحبك أوي ومن كل قلبي.</p>
+      <p>من يوم ما دخلتي حياتي وكل حاجة بقت أهدى وأحلى، بقيت بستنى الصبح عشان أكلمك، وبستنى الليل عشان أحكيلك يومي كله. إنتِ بقيتي البيت اللي برجعله، والضحكة اللي بتطلع من قلبي من غير ما أحس.</p>
+      <p>عارف إن مفيش حاجة كاملة، بس إنتِ أقرب حاجة للكمال شفتها. شكراً إنك بتستحمليني، وشكراً إنك بتصدقي فيا حتى في الأيام اللي أنا نفسي مش مصدق فيها نفسي.</p>
+      <p>2027 دي سنتنا، وأنا ناوي أخليها أحلى سنة عدت علينا، وكل سنة بعدها تبقى أحلى من اللي قبلها. وأياً كان اللي جاي، إيدي في إيدك ومش هسيبها.</p>
+      <p>كل سنة وإنتِ حبيبتي، وكل سنة وإنتِ نن عيني، وكل سنة وإنتِ أجمل حاجة حصلتلي ❤️</p>
+    </div>
+    <div class="ruqaa text-center text-2xl text-[#e8336f] mt-7">أشرف ❤️ جودي</div>
+    <button id="closeFinal" class="block mx-auto mt-6 bg-[#ff4d8d] text-white font-bold px-10 py-2.5 rounded-full shadow-md active:scale-95 transition">رجوع</button>
+  </div>
+</div>
+
+<script>
+/* =======================================================================
+   ⚙️ الإعدادات — كل اللي ممكن تغيّره موجود هنا
+   ======================================================================= */
+
+// 📅 تاريخ بداية العلاقة: غيّر اليوم هنا (الصيغة: سنة-شهر-يوم T ساعة:دقيقة:ثانية)
+// مثال: لو بدأتوا 14 مارس 2025 اكتب '2025-03-14T00:00:00'
+const START_DATE = new Date('2025-03-01T00:00:00');
+
+// ✍️ جملة البحث في البداية
+const SEARCH_TEXT = 'أجمل حاجة دخلت بيها 2027';
+
+// 🤝 الوعود
+const PROMISES = [
+  'أوعدك أفضل جنبك وأكون سندك في كل وقت',
+  'أوعدك أفضل أختارك كل يوم وأفضل أحاول أخلي أيامك أحلى',
+  'أوعدك إن كل سنة جديدة نعيشها سوا تكون أحلى من اللي قبلها',
+  'أوعدك أسمعك دايماً حتى لو مش لاقية الكلام',
+  'أوعدك ضحكتك تفضل أولويتي الأولى'
+];
+
+// 💌 رسائل صناديق الهدايا
+const SECRET_MESSAGES = [
+  'لو الزمن رجع بيا ألف مرة، هختارك إنتِ تاني وتالت من غير لحظة تفكير... بحبك يا جودي ❤️',
+  'إنتِ مش بس حبيبتي، إنتِ صاحبتي وأماني وأحلى صدفة في عمري 🌸',
+  'كل مرة بتضحكي فيها بحس إن الدنيا كلها بخير.. خليكي دايماً بتضحكي 😍'
+];
+
+// 🖼️ الصور: غيّر src لرابط صورتك أو اسم ملف جنب index.html (مثلاً 'photo1.jpg')
+const PHOTOS = [
+  { src:'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80', caption:'حتى لو بينا مسافات.. قلبي دايماً معاكي وقريب منك ❤️' },
+  { src:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80', caption:'إيدي في إيدك.. ومش هسيبها أبداً 🤍' },
+  { src:'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=900&q=80', caption:'كل لحظة معاكي بتتحفظ جوا قلبي 💕' },
+  { src:'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80', caption:'إنتِ أحلى حكاية في عمري 🌹' },
+  { src:'https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=900&q=80', caption:'ويا رب نفضل سوا لآخر العمر ✨' }
+];
+
+// 🎬 الفيديوهات: حط ملفاتك جنب index.html واكتب أسماءها هنا (poster = صورة الغلاف، اختياري)
+const VIDEOS = [
+  { src:'video1.mp4', poster:'video1.jpg' },
+  { src:'video2.mp4', poster:'video2.jpg' }
+];
+
+/* =======================================================================
+   🎵 الموسيقى
+   ======================================================================= */
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let musicWanted = true;      // هل المستخدم عايز الموسيقى شغالة
+let pausedByVideo = false;
+
+function playMusic(){
+  music.volume = 0.7;
+  music.play().then(()=>musicBtn.classList.add('playing')).catch(()=>{});
+}
+function pauseMusic(){ music.pause(); musicBtn.classList.remove('playing'); }
+
+musicBtn.addEventListener('click', ()=>{
+  if (music.paused){ musicWanted = true; playMusic(); }
+  else { musicWanted = false; pauseMusic(); }
+});
+// المتصفحات بتمنع التشغيل التلقائي قبل أي لمسة، فبنشغلها مع أول لمسة في الصفحة
+['pointerdown','touchstart','keydown'].forEach(ev =>
+  document.addEventListener(ev, function first(){ if (musicWanted && music.paused && !pausedByVideo) playMusic(); }, { once:true, passive:true })
+);
+// احتياطي لو loop مش مدعوم: تشغيل من الأول لما تخلص
+music.addEventListener('ended', ()=>{ music.currentTime = 0; playMusic(); });
+
+/* =======================================================================
+   1) شاشة البداية
+   ======================================================================= */
+const typedEl = document.getElementById('typed');
+const loader = document.getElementById('loader');
+const foundBtn = document.getElementById('foundBtn');
+let revealed = false, autoTimer;
+
+function typeWriter(text, i=0){
+  if (i <= text.length){
+    typedEl.textContent = text.slice(0,i);
+    setTimeout(()=>typeWriter(text,i+1), 110);
+  } else {
+    setTimeout(()=>{
+      loader.classList.remove('hidden');
+      setTimeout(()=>{
+        loader.classList.add('hidden');
+        foundBtn.classList.remove('hidden'); foundBtn.classList.add('fade-in');
+        autoTimer = setTimeout(doReveal, 1000); // تلقائي بعد ثانية
+      }, 1600);
+    }, 400);
+  }
+}
+
+function spawnFloaties(container, count){
+  const icons = ['❤️','💖','💕','✨','⭐','💗','🌟'];
+  for (let k=0;k<count;k++){
+    const s = document.createElement('div');
+    s.className = 'floaty';
+    s.textContent = icons[Math.floor(Math.random()*icons.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.bottom = '-40px';
+    s.style.fontSize = (14 + Math.random()*22) + 'px';
+    s.style.animationDuration = (3 + Math.random()*3) + 's';
+    s.style.animationDelay = (Math.random()*1.5) + 's';
+    container.appendChild(s);
+    setTimeout(()=>s.remove(), 8000);
+  }
+}
+
+function doReveal(){
+  if (revealed) return; revealed = true;
+  clearTimeout(autoTimer);
+  foundBtn.classList.add('hidden');
+  if (musicWanted) playMusic();
+  const r = document.getElementById('reveal');
+  const intro = document.getElementById('intro');
+  r.style.setProperty('--s', Math.ceil(Math.hypot(innerWidth, innerHeight)/20 * 1.1));
+  r.classList.add('open');
+  document.getElementById('revealText').classList.add('show');
+  spawnFloaties(intro, 40);
+  setTimeout(()=>{
+    intro.classList.add('hide');
+    document.body.classList.remove('locked');
+    musicBtn.classList.add('show');
+    startFireworks();
+  }, 3800);
+}
+foundBtn.addEventListener('click', doReveal);
+window.addEventListener('load', ()=> setTimeout(()=>typeWriter(SEARCH_TEXT), 600));
+
+/* =======================================================================
+   2) الواجهة الرئيسية + ألعاب نارية متحركة
+   ======================================================================= */
+const hero = document.getElementById('hero');
+(function loadHeroBg(){
+  const img = new Image();
+  img.onload = ()=> hero.style.backgroundImage = `url('${hero.dataset.bg}')`;
+  img.onerror = ()=> hero.style.background = 'radial-gradient(ellipse at top,#2a1650 0%,#0b0820 70%)';
+  img.src = hero.dataset.bg;
+})();
+document.getElementById('goBtn').addEventListener('click', ()=>
+  document.getElementById('mainContent').scrollIntoView({ behavior:'smooth' })
+);
+
+function startFireworks(){
+  const c = document.getElementById('fwCanvas'), ctx = c.getContext('2d');
+  let parts = [];
+  const resize = ()=>{ c.width = hero.clientWidth; c.height = hero.clientHeight; };
+  resize(); addEventListener('resize', resize);
+  const colors = ['#ffd36e','#ff6fa3','#ffffff','#ff9ec4','#ffe9a8','#c79bff'];
+  function burst(){
+    const x = c.width*(0.15+Math.random()*0.7), y = c.height*(0.1+Math.random()*0.35);
+    const col = colors[Math.floor(Math.random()*colors.length)];
+    for (let i=0;i<60;i++){
+      const a = Math.PI*2*i/60, sp = 1.5+Math.random()*2.5;
+      parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,col});
+    }
+  }
+  function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.03; p.vx*=0.985; p.vy*=0.985; p.life-=0.012;
+      ctx.globalAlpha = Math.max(p.life,0); ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.arc(p.x,p.y,2,0,Math.PI*2); ctx.fill();
+    });
+    parts = parts.filter(p=>p.life>0);
+    if (Math.random() < 0.035) burst();
+    requestAnimationFrame(loop);
+  }
+  burst(); loop();
+}
+
+/* =======================================================================
+   3) عداد الحب
+   ======================================================================= */
+function updateCounter(){
+  const now = new Date();
+  // حساب السنين والشهور بدقة حسب التقويم
+  let y = now.getFullYear() - START_DATE.getFullYear();
+  let m = now.getMonth() - START_DATE.getMonth();
+  let anchor = new Date(START_DATE);
+  if (m < 0){ y--; m += 12; }
+  anchor.setFullYear(START_DATE.getFullYear() + y, START_DATE.getMonth() + m);
+  if (anchor > now){ m--; if (m < 0){ y--; m += 12; } anchor = new Date(START_DATE); anchor.setFullYear(START_DATE.getFullYear()+y, START_DATE.getMonth()+m); }
+  let diff = Math.max(0, Math.floor((now - anchor)/1000));
+  const d = Math.floor(diff/86400); diff %= 86400;
+  const h = Math.floor(diff/3600); diff %= 3600;
+  const min = Math.floor(diff/60), s = diff%60;
+  const set = (id,v)=> document.getElementById(id).textContent = v;
+  set('cYears',y); set('cMonths',m); set('cDays',d); set('cHours',h); set('cMinutes',min); set('cSeconds',s);
+}
+updateCounter(); setInterval(updateCounter, 1000);
+
+/* =======================================================================
+   4) الوعود
+   ======================================================================= */
+document.getElementById('promises').innerHTML = PROMISES.map(p=>`
+  <div class="card p-5 flex items-center gap-4 reveal-on-scroll">
+    <div class="shrink-0 w-11 h-11 rounded-full bg-[#ffe3ee] flex items-center justify-center text-xl">💍</div>
+    <p class="font-semibold leading-relaxed text-gray-700">${p}</p>
+  </div>`).join('');
+
+/* =======================================================================
+   5) البطاقات السرية
+   ======================================================================= */
+const giftsEl = document.getElementById('gifts');
+giftsEl.innerHTML = SECRET_MESSAGES.map((msg,i)=>`
+  <div class="gift reveal-on-scroll" data-i="${i}">
+    <div class="gift-inner">
+      <div class="gift-face gift-front"><div class="gift-bow">🎁</div></div>
+      <div class="gift-face gift-back"><p class="ruqaa text-[1.35rem] leading-loose text-[#c2185b]">${msg}</p></div>
+    </div>
+  </div>`).join('');
+giftsEl.querySelectorAll('.gift').forEach(g=> g.addEventListener('click', ()=>{
+  g.classList.toggle('opened');
+  if (g.classList.contains('opened')) spawnFloaties(document.body, 12);
+}));
+
+/* =======================================================================
+   6-أ) معرض الصور + Lightbox
+   ======================================================================= */
+const gallery = document.getElementById('gallery');
+gallery.innerHTML = PHOTOS.map((p,i)=>`
+  <div class="card overflow-hidden reveal-on-scroll cursor-pointer active:scale-[.98] transition" onclick="openLightbox(${i})">
+    <div class="aspect-[4/3] img-fallback flex items-center justify-center text-5xl">
+      <img src="${p.src}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.remove()">
+    </div>
+    <p class="p-4 text-center font-semibold text-gray-700 leading-relaxed">${p.caption}</p>
+  </div>`).join('');
+
+let lbIndex = 0;
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+function renderLightbox(){
+  lbImg.style.opacity = 0;
+  setTimeout(()=>{
+    lbImg.src = PHOTOS[lbIndex].src;
+    document.getElementById('lbCaption').textContent = PHOTOS[lbIndex].caption;
+    document.getElementById('lbCounter').textContent = `${lbIndex+1} / ${PHOTOS.length}`;
+    lbImg.style.opacity = 1;
+  },150);
+}
+function openLightbox(i){ lbIndex = i; renderLightbox(); lb.classList.add('open'); document.body.classList.add('locked'); }
+function closeLightbox(){ lb.classList.remove('open'); document.body.classList.remove('locked'); }
+function stepLightbox(d){ lbIndex = (lbIndex + d + PHOTOS.length) % PHOTOS.length; renderLightbox(); }
+lb.addEventListener('click', e=>{ if (e.target === lb) closeLightbox(); });
+// سحب بالصباع للتنقل
+let tx = null;
+lb.addEventListener('touchstart', e=> tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e=>{ if (tx===null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx)>50) stepLightbox(dx<0?-1:1); tx=null; });
+document.addEventListener('keydown', e=>{
+  if (!lb.classList.contains('open')) return;
+  if (e.key==='Escape') closeLightbox();
+  if (e.key==='ArrowLeft') stepLightbox(1);
+  if (e.key==='ArrowRight') stepLightbox(-1);
+});
+
+/* =======================================================================
+   6-ب) الفيديوهات — الأغنية بتقف وقت تشغيل الفيديو وترجع بعده
+   ======================================================================= */
+const videosEl = document.getElementById('videos');
+if (VIDEOS.length === 1) videosEl.classList.replace('grid-cols-2','grid-cols-1');
+videosEl.innerHTML = VIDEOS.map(v=>`
+  <div class="card p-1.5 sm:p-2 reveal-on-scroll">
+    <video src="${v.src}" ${v.poster?`poster="${v.poster}"`:''} controls playsinline preload="metadata"
+      class="block w-full rounded-[18px] bg-black" style="aspect-ratio:9/16;object-fit:contain;max-height:78svh"></video>
+  </div>`).join('');
+const vids = [...videosEl.querySelectorAll('video')];
+vids.forEach(v=>{
+  // مقاس الكارت ياخد أبعاد الفيديو الحقيقية (طولي أو عرضي) من غير قص
+  v.addEventListener('loadedmetadata', ()=>{
+    if (v.videoWidth && v.videoHeight) v.style.aspectRatio = `${v.videoWidth}/${v.videoHeight}`;
+  });
+  v.addEventListener('play', ()=>{
+    vids.forEach(o=>{ if (o!==v) o.pause(); });
+    if (!music.paused){ pausedByVideo = true; pauseMusic(); }
+  });
+  const resume = ()=>{
+    if (vids.some(o=>!o.paused)) return;
+    if (pausedByVideo && musicWanted){ pausedByVideo = false; playMusic(); }
+  };
+  v.addEventListener('pause', resume);
+  v.addEventListener('ended', resume);
+});
+
+/* =======================================================================
+   7) الرسالة الأخيرة
+   ======================================================================= */
+const finalModal = document.getElementById('finalModal');
+document.getElementById('finalBtn').addEventListener('click', ()=>{
+  finalModal.classList.add('open'); document.body.classList.add('locked'); spawnFloaties(document.body, 35);
+});
+const closeFinal = ()=>{ finalModal.classList.remove('open'); document.body.classList.remove('locked'); };
+document.getElementById('closeFinal').addEventListener('click', closeFinal);
+finalModal.addEventListener('click', e=>{ if (e.target===finalModal) closeFinal(); });
+
+/* =======================================================================
+   ظهور العناصر مع السكرول
+   ======================================================================= */
+const io = new IntersectionObserver(es=> es.forEach(e=>{ if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold:.15 });
+document.querySelectorAll('.reveal-on-scroll').forEach(el=> io.observe(el));
+</script>
+</body>
+</html>
